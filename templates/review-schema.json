@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "summary",
+    "blocking_issues",
+    "non_blocking_notes"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["approve", "changes_requested"],
+      "description": "Only return changes_requested when there is at least one real bug, security flaw, data-loss risk, or contract violation."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Concise overall assessment of the diff."
+    },
+    "blocking_issues": {
+      "type": "array",
+      "description": "Must be empty when verdict is approve.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "file", "title", "detail", "suggested_fix"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1"]
+          },
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "suggested_fix": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "non_blocking_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
